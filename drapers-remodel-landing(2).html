@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drapers Remodel — Wasatch Back Kitchen, Bath & Whole-Home Remodeling</title>
+<meta name="description" content="The same crew that's built in the Wasatch Back for 35 years, remodeling your home. One local team, foundation to finish, with a fixed scope and timeline before we ever swing a hammer. Serving Park City, Heber, Kamas, Francis & Midway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce:#1C2A24;        /* deep ground */
+    --spruce-2:#26382F;      /* raised dark surface */
+    --spruce-line:#37493F;   /* hairlines on dark */
+    --brass:#B98C46;         /* accent */
+    --brass-soft:#C9A66B;
+    --bone:#F3EDE1;          /* light ground */
+    --sand:#E6DCC8;          /* light raised */
+    --ink:#17211C;           /* text on light */
+    --ink-soft:#5A655D;      /* muted text on light */
+    --bone-soft:#CFC8B8;     /* muted text on dark */
+    --paper:#FBF8F1;
+    --maxw:1140px;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;font-family:"Inter",system-ui,sans-serif;color:var(--ink);
+    background:var(--bone);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:.72rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.98rem;
+    padding:.85em 1.4em;border-radius:999px;text-decoration:none;border:1.5px solid transparent;
+    cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-brass{background:var(--brass);color:#1a130a}
+  .btn-brass:hover{background:var(--brass-soft)}
+  .btn-ghost{background:transparent;color:var(--bone);border-color:var(--spruce-line)}
+  .btn-ghost:hover{border-color:var(--brass)}
+  .btn-dark{background:var(--spruce);color:var(--bone)}
+  .btn-dark:hover{background:var(--spruce-2)}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(28,42,36,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--spruce-line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:.6em;text-decoration:none;color:var(--bone)}
+  .brand-mark{width:30px;height:30px;border-radius:7px;background:var(--brass);
+    display:grid;place-items:center;color:#1a130a;font-family:"Fraunces",serif;font-weight:700;font-size:1.1rem}
+  .brand b{font-family:"Fraunces",serif;font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+  .brand span{font-family:"Spline Sans Mono",monospace;font-size:.6rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--bone-soft);display:block;margin-top:-2px}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .nav-phone{color:var(--bone);text-decoration:none;font-weight:600;font-size:.95rem;display:none}
+  .nav-phone:hover{color:var(--brass-soft)}
+  @media(min-width:740px){.nav-phone{display:inline}}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--spruce);color:var(--bone);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-10%;top:-20%;width:55%;height:140%;
+    background:radial-gradient(closest-side,rgba(185,140,70,.18),transparent 70%);pointer-events:none}
+  .hero-grid{display:grid;gap:34px;padding:64px 0 70px}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:84px 0 92px}}
+  .hero h1{font-size:clamp(2.4rem,5.6vw,4rem);margin:18px 0 0}
+  .hero h1 em{font-style:italic;color:var(--brass-soft)}
+  .hero-sub{color:var(--bone-soft);font-size:1.12rem;margin-top:20px;max-width:34ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:24px;
+    border-top:1px solid var(--spruce-line)}
+  .trust div{font-family:"Spline Sans Mono",monospace;font-size:.74rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--bone-soft);display:flex;align-items:center;gap:.5em}
+  .trust div::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass)}
+
+  /* before/after slider — the signature interactive moment */
+  .ba{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;
+    border:1px solid var(--spruce-line);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);user-select:none;touch-action:none}
+  .ba-layer{position:absolute;inset:0;background-size:cover;background-position:center;display:grid;place-items:center}
+  .ba-before{background:linear-gradient(135deg,#3a3a38,#52514c)}
+  .ba-after{background:linear-gradient(135deg,#2F4339,#43614f);clip-path:inset(0 0 0 50%)}
+  .ba-tag{font-family:"Spline Sans Mono",monospace;font-size:.7rem;letter-spacing:.14em;
+    text-transform:uppercase;color:rgba(255,255,255,.85);background:rgba(0,0,0,.35);
+    padding:5px 11px;border-radius:999px;position:absolute;bottom:14px}
+  .ba-before .ba-tag{left:14px}
+  .ba-after .ba-tag{right:14px;background:rgba(185,140,70,.85);color:#1a130a}
+  .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--brass);
+    transform:translateX(-1px);z-index:3}
+  .ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;
+    width:42px;height:42px;border-radius:50%;background:var(--brass);display:grid;place-items:center;
+    color:#1a130a;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:ew-resize}
+  .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+  .ba-note{font-family:"Spline Sans Mono",monospace;font-size:.7rem;color:var(--bone-soft);
+    text-align:center;margin-top:12px;letter-spacing:.04em}
+
+  /* ---------- section scaffolding ---------- */
+  .sec{padding:74px 0}
+  .sec-head{max-width:620px;margin-bottom:46px}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:12px}
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:1.08rem}
+
+  /* services */
+  .svc-grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:620px){.svc-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:940px){.svc-grid{grid-template-columns:1fr 1fr 1fr}}
+  .svc{background:var(--paper);border:1px solid var(--sand);border-radius:var(--r);
+    padding:26px 24px;transition:transform .18s ease,box-shadow .18s ease}
+  .svc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(23,33,28,.45)}
+  .svc-ico{width:40px;height:40px;border-radius:10px;background:var(--spruce);color:var(--brass);
+    display:grid;place-items:center;margin-bottom:16px}
+  .svc h3{font-size:1.28rem}
+  .svc p{color:var(--ink-soft);margin-top:8px;font-size:.97rem}
+
+  /* process — signature */
+  .process{background:var(--spruce);color:var(--bone)}
+  .process .sec-head h2{color:var(--bone)}
+  .process .sec-head p{color:var(--bone-soft)}
+  .phases{display:grid;gap:0}
+  .phase{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:28px 0;
+    border-top:1px solid var(--spruce-line)}
+  .phase:last-child{border-bottom:1px solid var(--spruce-line)}
+  .phase-n{font-family:"Spline Sans Mono",monospace;font-weight:600;color:var(--brass);
+    font-size:.78rem;letter-spacing:.1em;padding-top:6px;min-width:118px}
+  .phase-n b{display:block;color:var(--bone);font-family:"Fraunces",serif;font-size:1.5rem;
+    font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+  .phase h3{font-size:1.3rem}
+  .phase p{color:var(--bone-soft);margin-top:7px;max-width:52ch}
+  @media(max-width:560px){
+    .phase{grid-template-columns:1fr;gap:8px}
+    .phase-n{display:flex;align-items:baseline;gap:10px;padding-top:0}
+    .phase-n b{margin-bottom:0}
+  }
+
+  /* why */
+  .why-grid{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:760px){.why-grid{grid-template-columns:1fr 1fr}}
+  .why{display:flex;gap:16px;align-items:flex-start;background:var(--paper);
+    border:1px solid var(--sand);border-radius:var(--r);padding:24px}
+  .why-ico{flex:0 0 auto;width:38px;height:38px;border-radius:9px;background:var(--bone);
+    color:var(--brass);display:grid;place-items:center;border:1px solid var(--sand)}
+  .why h3{font-size:1.18rem}
+  .why p{color:var(--ink-soft);font-size:.96rem;margin-top:6px}
+
+  /* gallery */
+  .gal{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+  .gal-item{aspect-ratio:1;border-radius:12px;border:1px solid var(--sand);
+    background:linear-gradient(135deg,var(--sand),#d3c7ad);position:relative;overflow:hidden;
+    display:grid;place-items:end;padding:12px}
+  .gal-item span{font-family:"Spline Sans Mono",monospace;font-size:.64rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink);background:rgba(243,237,225,.8);padding:4px 9px;border-radius:999px}
+
+  /* reviews */
+  .quotes{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:820px){.quotes{grid-template-columns:1fr 1fr 1fr}}
+  .quote{background:var(--paper);border:1px solid var(--sand);border-radius:var(--r);padding:26px}
+  .stars{color:var(--brass);letter-spacing:2px;font-size:.95rem}
+  .quote p{margin-top:12px;font-size:1rem}
+  .quote cite{display:block;margin-top:16px;font-style:normal;font-weight:600;font-size:.9rem}
+  .quote cite span{display:block;color:var(--ink-soft);font-weight:400;font-size:.84rem}
+
+  /* lead form — conversion core */
+  .lead{background:var(--spruce);color:var(--bone)}
+  .lead-grid{display:grid;gap:40px}
+  @media(min-width:880px){.lead-grid{grid-template-columns:.9fr 1.1fr;align-items:start}}
+  .lead h2{color:var(--bone);font-size:clamp(2rem,4vw,2.9rem)}
+  .lead .eyebrow{margin-bottom:12px;display:block}
+  .lead-sub{color:var(--bone-soft);margin-top:16px;font-size:1.08rem;max-width:40ch}
+  .lead-list{list-style:none;padding:0;margin:26px 0 0}
+  .lead-list li{display:flex;gap:11px;align-items:center;margin-top:12px;color:var(--bone-soft)}
+  .lead-list li::before{content:"✓";color:var(--brass);font-weight:700}
+  form{background:var(--paper);color:var(--ink);border-radius:18px;padding:28px;
+    border:1px solid var(--sand)}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:10px;
+    border:1.5px solid var(--sand);background:#fff;font:inherit;color:var(--ink);transition:border-color .15s ease}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brass)}
+  .field textarea{resize:vertical;min-height:84px}
+  .row2{display:grid;gap:15px;grid-template-columns:1fr 1fr}
+  @media(max-width:520px){.row2{grid-template-columns:1fr}}
+  form .btn-brass{width:100%;justify-content:center;font-size:1.05rem;margin-top:6px}
+  .form-fine{font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--ink-soft);
+    text-align:center;margin-top:14px;letter-spacing:.02em}
+  .form-msg{display:none;text-align:center;font-weight:600;padding:14px;border-radius:10px;
+    background:#e7f0e8;color:#26563a;margin-top:6px}
+
+  /* sticky mobile bar */
+  .mobar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;
+    gap:10px;padding:10px 14px;background:rgba(28,42,36,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--spruce-line)}
+  .mobar .btn{justify-content:center;width:100%;padding:.8em 1em}
+  @media(min-width:740px){.mobar{display:none}}
+  body{padding-bottom:74px}
+  @media(min-width:740px){body{padding-bottom:0}}
+
+  /* footer */
+  footer{background:#16211B;color:var(--bone-soft);padding:48px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+  footer .brand{color:var(--bone);margin-bottom:14px}
+  .foot-area{font-family:"Spline Sans Mono",monospace;font-size:.78rem;letter-spacing:.04em;max-width:30ch}
+  .foot-meta{font-size:.82rem;line-height:2}
+  .foot-meta a{text-decoration:none;color:var(--bone-soft)}
+  .foot-meta a:hover{color:var(--brass-soft)}
+  .foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--spruce-line);
+    font-size:.76rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">D</span>
+      <span><b>Drapers Remodel</b><span>A Drapers Homes company</span></span>
+    </a>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+14355551234">(435) 555-1234</a>
+      <a class="btn btn-brass" href="#estimate">Get my estimate</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Park City · Heber · Kamas · Francis · Midway</p>
+      <h1>The crew that's built here for <em>35 years</em> — now remodeling your home.</h1>
+      <p class="hero-sub">One local team, foundation to finish. You get a fixed scope and a real timeline before we ever swing a hammer — so you're never wondering how long your house stays torn apart.</p>
+      <div class="hero-actions">
+        <a class="btn btn-brass" href="#estimate">Get my free estimate</a>
+        <a class="btn btn-ghost" href="tel:+14355551234">Call (435) 555-1234</a>
+      </div>
+      <div class="trust">
+        <div>35+ years building</div>
+        <div>Licensed &amp; insured</div>
+        <div>Our crew, not strangers</div>
+        <div>Summit &amp; Wasatch</div>
+      </div>
+    </div>
+    <div>
+      <div class="ba" id="ba">
+        <div class="ba-layer ba-before"><span class="ba-tag">Before</span></div>
+        <div class="ba-layer ba-after" id="baAfter"><span class="ba-tag">After</span></div>
+        <div class="ba-handle" id="baHandle"></div>
+        <div class="ba-knob" id="baKnob" aria-hidden="true">⟷</div>
+        <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Drag to compare before and after">
+      </div>
+      <p class="ba-note">Drag to see the transformation · swap in your own project photos</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What we remodel</p>
+      <h2>Whole rooms or the whole house — handled by one team.</h2>
+      <p>No chasing subs, no finger-pointing. The same people who quote your project are the ones who finish it.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-ico">◳</div>
+        <h3>Kitchens</h3>
+        <p>Layouts that actually work, custom cabinetry, and finishes built to last the next 20 winters up here.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ico">◷</div>
+        <h3>Bathrooms</h3>
+        <p>Primary suites to powder rooms — tile, glass, heated floors, and the waterproofing details that matter.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ico">⌂</div>
+        <h3>Whole-home</h3>
+        <p>Dated mountain home to a place you love walking into. Open it up, light it up, bring it current.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ico">▤</div>
+        <h3>Basements</h3>
+        <p>Finish the square footage you're already paying for — suites, theaters, gyms, and guest space.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ico">+</div>
+        <h3>Additions</h3>
+        <p>Need more room? We handle foundation, framing, and finish so the new wing looks original.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ico">◰</div>
+        <h3>Roofing, siding &amp; windows</h3>
+        <p>The exterior work that protects everything inside — done by GCs, not a revolving door of crews.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS (signature) ============ -->
+<section class="sec process" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What it actually looks like</p>
+      <h2>You'll know the plan, the price, and the timeline before we start.</h2>
+      <p>The scary part of remodeling isn't the work — it's the not knowing. Here's exactly how it goes.</p>
+    </div>
+    <div class="phases">
+      <div class="phase reveal">
+        <div class="phase-n"><b>01</b>Day 1</div>
+        <div>
+          <h3>Walkthrough &amp; estimate</h3>
+          <p>We come to your home, listen to what you're after, and give you a straight estimate — no high-pressure sales call, no mystery numbers.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-n"><b>02</b>~1–2 wks</div>
+        <div>
+          <h3>Fixed scope &amp; timeline</h3>
+          <p>Before any demo, you get a written scope, a fixed price, and a real calendar with a finish date. You approve it. Then we go.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-n"><b>03</b>The build</div>
+        <div>
+          <h3>One crew, clean site, clear updates</h3>
+          <p>Our own 5-person crew does the work and keeps the site clean. You get regular updates and one point of contact — not a phone tree.</p>
+        </div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-n"><b>04</b>The reveal</div>
+        <div>
+          <h3>Final walkthrough &amp; warranty</h3>
+          <p>We walk every detail together, fix anything on the punch list, and stand behind the work. Then you get your house back.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Why homeowners pick us</p>
+      <h2>Built like the home is ours — because our name's on it.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal">
+        <div class="why-ico">★</div>
+        <div><h3>35+ years in these mountains</h3>
+        <p>We know how homes are built up here, how they're abused by the climate, and how to remodel them so the work holds.</p></div>
+      </div>
+      <div class="why reveal">
+        <div class="why-ico">⚒</div>
+        <div><h3>Our crew, start to finish</h3>
+        <p>A dedicated five-person team — not a rotating cast of unknown subs walking through your home every week.</p></div>
+      </div>
+      <div class="why reveal">
+        <div class="why-ico">▦</div>
+        <div><h3>Foundation to finish, one contractor</h3>
+        <p>Excavation, concrete, framing, roofing, finish carpentry — all under one roof. One number to call when you have a question.</p></div>
+      </div>
+      <div class="why reveal">
+        <div class="why-ico">◷</div>
+        <div><h3>Timelines we actually hold</h3>
+        <p>A finish date you can plan your life around, and the honesty to tell you up front if something will move it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="sec" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Recent work</p>
+      <h2>Real Wasatch Back projects.</h2>
+      <p>Swap these tiles for your own before/after photos and finished-project shots.</p>
+    </div>
+    <div class="gal">
+      <div class="gal-item reveal"><span>Kitchen · Kamas</span></div>
+      <div class="gal-item reveal"><span>Primary bath · Park City</span></div>
+      <div class="gal-item reveal"><span>Whole-home · Midway</span></div>
+      <div class="gal-item reveal"><span>Basement · Heber</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What clients say</p>
+      <h2>Trusted by neighbors up and down the valley.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"They gave us a real timeline and actually hit it. The kitchen is better than we pictured, and they kept the place clean the whole time."</p>
+        <cite>Homeowner<span>Kamas, UT</span></cite>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Same crew every day, one person to call, no surprises on the bill. After two bad contractor experiences, this is what I wanted."</p>
+        <cite>Homeowner<span>Park City, UT</span></cite>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Took our dated basement to a guest suite and a gym. Quality of the finish work is on another level."</p>
+        <cite>Homeowner<span>Heber, UT</span></cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD FORM ============ -->
+<section class="lead" id="estimate">
+  <div class="wrap sec lead-grid">
+    <div class="reveal">
+      <span class="eyebrow">Free, no-pressure estimate</span>
+      <h2>Tell us about your project.</h2>
+      <p class="lead-sub">Send a few details and we'll get back to you fast — usually within minutes during business hours, not days.</p>
+      <ul class="lead-list">
+        <li>A straight estimate, not a sales pitch</li>
+        <li>Talk to the people who'll do the work</li>
+        <li>Fixed scope &amp; timeline before anything starts</li>
+      </ul>
+    </div>
+
+    <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Web3Forms: paste your access key below -->
+      <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
+      <input type="hidden" name="subject" value="New remodel lead — Drapers Remodel">
+      <input type="hidden" name="from_name" value="Drapers Remodel site">
+      <input type="hidden" name="source" value="remodel-landing">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="row2">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="project">Project type</label>
+          <select id="project" name="project_type" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Kitchen</option>
+            <option>Bathroom</option>
+            <option>Whole-home</option>
+            <option>Basement</option>
+            <option>Addition</option>
+            <option>Roofing / siding / windows</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="town">Town / ZIP</label>
+          <input id="town" name="town" type="text" placeholder="e.g. Kamas 84036" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="details">A few details (optional)</label>
+        <textarea id="details" name="details" placeholder="What are you hoping to do?"></textarea>
+      </div>
+      <button class="btn btn-brass" type="submit">Get my free estimate</button>
+      <p class="form-fine">We reply fast and never share your info.</p>
+      <div class="form-msg" id="formMsg">Thanks — we've got it. We'll reach out shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark">D</span>
+          <span><b>Drapers Remodel</b><span>A Drapers Homes company</span></span>
+        </a>
+        <p class="foot-area">Kitchen, bath, basement &amp; whole-home remodeling across Summit &amp; Wasatch County — Park City, Heber, Kamas, Francis, Midway &amp; the greater Wasatch Back.</p>
+      </div>
+      <div class="foot-meta">
+        <strong style="color:var(--bone);font-family:'Fraunces',serif">Get in touch</strong><br>
+        <a href="tel:+14355551234">(435) 555-1234</a><br>
+        <a href="mailto:hello@drapersremodel.com">hello@drapersremodel.com</a><br>
+        <a href="#estimate">Request an estimate</a>
+      </div>
+      <div class="foot-meta">
+        <strong style="color:var(--bone);font-family:'Fraunces',serif">Services</strong><br>
+        <a href="#services">Kitchens</a><br>
+        <a href="#services">Bathrooms</a><br>
+        <a href="#services">Whole-home</a><br>
+        <a href="#services">Additions</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Drapers Remodel — a Drapers Homes company. Licensed &amp; insured · UT Lic #000000.</span>
+      <span>Built to bring you home.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ STICKY MOBILE BAR ============ -->
+<div class="mobar">
+  <a class="btn btn-ghost" href="tel:+14355551234">Call</a>
+  <a class="btn btn-brass" href="#estimate">Free estimate</a>
+</div>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // before/after slider
+  (function(){
+    var range=document.getElementById('baRange'),
+        after=document.getElementById('baAfter'),
+        handle=document.getElementById('baHandle'),
+        knob=document.getElementById('baKnob');
+    function set(v){
+      after.style.clipPath='inset(0 0 0 '+v+'%)';
+      handle.style.left=v+'%';
+      knob.style.left=v+'%';
+    }
+    range.addEventListener('input',function(){set(this.value)});
+    set(50);
+  })();
+
+  // scroll reveal
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.14});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
+  // form: show inline confirmation on success (keeps native Web3Forms POST)
+  (function(){
+    var form=document.getElementById('leadForm'),
+        msg=document.getElementById('formMsg');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var data=new FormData(form);
+      fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
+        .then(function(r){return r.json();})
+        .then(function(){
+          form.querySelectorAll('.field,.row2,button[type=submit],.form-fine').forEach(function(n){n.style.display='none';});
+          msg.style.display='block';
+        })
+        .catch(function(){ form.submit(); });
+    });
+  })();
+</script>
+</body>
+</html>

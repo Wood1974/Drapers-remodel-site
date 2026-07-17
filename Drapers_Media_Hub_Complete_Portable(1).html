@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drapers Homes • Complete Media Hub + CompanyCam Integration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:wght@700&amp;display=swap');
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading-serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; }
+        
+        .nav-tab { transition: all 0.2s ease; }
+        .nav-tab.active { 
+            background-color: #1a252f; 
+            color: white; 
+            border-bottom: 3px solid #166534;
+        }
+        
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .masonry-grid { column-count: 2; column-gap: 1rem; }
+        @media (min-width: 768px) { .masonry-grid { column-count: 3; } }
+        
+        .media-card {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .luxury-shadow { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        
+        .demo-container { max-width: 1400px; margin: 0 auto; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-zinc-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between py-5">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-9 h-9 bg-zinc-900 rounded-xl flex items-center justify-center">
+                            <span class="text-white font-bold text-2xl tracking-tighter">D</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-2xl tracking-tight">Drapers Homes</div>
+                            <div class="text-xs text-zinc-500 -mt-1">Media Hub + CompanyCam Integration</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-2 text-sm">
+                    <div class="px-3 py-1.5 bg-emerald-100 text-emerald-700 rounded-full text-xs font-semibold flex items-center gap-x-1.5">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Complete Portable Package v1.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="flex gap-x-1 border-b border-zinc-200 -mb-px">
+                <button onclick="showSection('demo')" class="nav-tab active px-6 py-3 text-sm font-medium flex items-center gap-x-2" id="tab-demo">
+                    <i class="fas fa-play-circle"></i> <span>Live Demo</span>
+                </button>
+                <button onclick="showSection('overview')" class="nav-tab px-6 py-3 text-sm font-medium flex items-center gap-x-2" id="tab-overview">
+                    <i class="fas fa-info-circle"></i> <span>Overview</span>
+                </button>
+                <button onclick="showSection('companycam')" class="nav-tab px-6 py-3 text-sm font-medium flex items-center gap-x-2" id="tab-companycam">
+                    <i class="fas fa-camera-retro"></i> <span>CompanyCam Integration</span>
+                </button>
+                <button onclick="showSection('production')" class="nav-tab px-6 py-3 text-sm font-medium flex items-center gap-x-2" id="tab-production">
+                    <i class="fas fa-cogs"></i> <span>Production Setup</span>
+                </button>
+                <button onclick="showSection('roadmap')" class="nav-tab px-6 py-3 text-sm font-medium flex items-center gap-x-2" id="tab-roadmap">
+                    <i class="fas fa-road"></i> <span>Future Roadmap</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- SECTION: LIVE DEMO -->
+    <!-- ============================================ -->
+    <div id="section-demo" class="section active max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="flex items-end justify-between mb-6">
+            <div>
+                <h1 class="heading-serif text-4xl tracking-tighter">872 High Country Ln</h1>
+                <p class="text-xl text-zinc-600">Lot 20 • Francis, UT • Foothills at Francis Gate</p>
+            </div>
+            <div class="flex gap-x-3">
+                <button onclick="showUploadModal()" 
+                        class="flex items-center gap-x-3 bg-zinc-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-semibold">
+                    <i class="fas fa-camera"></i>
+                    <span>Add from iPhone</span>
+                </button>
+                <button onclick="syncFromCompanyCam()"
+                        class="flex items-center gap-x-3 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-2xl text-sm font-semibold">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Sync from CompanyCam</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white border rounded-3xl p-5">
+                <div class="text-xs text-zinc-500">PHOTOS IN GALLERY</div>
+                <div id="photo-count" class="text-4xl font-semibold">142</div>
+            </div>
+            <div class="bg-white border rounded-3xl p-5">
+                <div class="text-xs text-zinc-500">LAST UPDATED</div>
+                <div id="last-updated" class="text-3xl font-semibold">Just now</div>
+            </div>
+            <div class="bg-white border rounded-3xl p-5">
+                <div class="text-xs text-zinc-500">VIEWS THIS WEEK</div>
+                <div class="text-4xl font-semibold">3,124</div>
+            </div>
+            <div class="bg-white border rounded-3xl p-5">
+                <div class="text-xs text-zinc-500">STATUS</div>
+                <div class="font-semibold">Marketing + Construction Unified</div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold">Media Gallery</h3>
+            <div class="flex gap-x-1 bg-white border rounded-2xl p-1 text-sm">
+                <button onclick="filterGallery('all')" class="filter-btn active px-4 py-1.5 rounded-xl font-medium" data-filter="all">All</button>
+                <button onclick="filterGallery('marketing')" class="filter-btn px-4 py-1.5 rounded-xl" data-filter="marketing">Marketing</button>
+                <button onclick="filterGallery('construction')" class="filter-btn px-4 py-1.5 rounded-xl" data-filter="construction">Construction</button>
+                <button onclick="filterGallery('views')" class="filter-btn px-4 py-1.5 rounded-xl" data-filter="views">Views</button>
+            </div>
+        </div>
+        
+        <div id="gallery-grid" class="masonry-grid"></div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION: OVERVIEW -->
+    <!-- ============================================ -->
+    <div id="section-overview" class="section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="max-w-4xl">
+            <h2 class="heading-serif text-4xl tracking-tight mb-6">Complete Media Hub for Drapers Homes</h2>
+            
+            <div class="prose max-w-none">
+                <p class="text-xl text-zinc-600">A unified system that connects on-site photography (iPhone + CompanyCam) with professional marketing delivery.</p>
+                
+                <h3 class="mt-8">The Problem It Solves</h3>
+                <ul class="space-y-2">
+                    <li>Photos scattered across CompanyCam, Google Drive, Dropbox, and email</li>
+                    <li>Days of delay between shooting and publishing to your website</li>
+                    <li>Inconsistent tagging and organization</li>
+                    <li>Manual work that takes time away from building and selling</li>
+                </ul>
+                
+                <h3 class="mt-8">What You Now Have</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="border rounded-2xl p-5">
+                        <div class="font-semibold">Direct iPhone Upload</div>
+                        <div class="text-sm text-zinc-600 mt-1">Shoot → Tag → Publish to live property page in seconds</div>
+                    </div>
+                    <div class="border rounded-2xl p-5">
+                        <div class="font-semibold">CompanyCam Sync</div>
+                        <div class="text-sm text-zinc-600 mt-1">Import construction progress photos automatically with proper tagging</div>
+                    </div>
+                    <div class="border rounded-2xl p-5">
+                        <div class="font-semibold">Unified Gallery</div>
+                        <div class="text-sm text-zinc-600 mt-1">Construction + Marketing media in one beautiful, filterable view</div>
+                    </div>
+                    <div class="border rounded-2xl p-5">
+                        <div class="font-semibold">Production Ready</div>
+                        <div class="text-sm text-zinc-600 mt-1">Supabase + API integration path included for real-time multi-device use</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION: COMPANY CAM INTEGRATION -->
+    <!-- ============================================ -->
+    <div id="section-companycam" class="section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="max-w-4xl">
+            <h2 class="heading-serif text-4xl tracking-tight mb-6">CompanyCam Integration</h2>
+            
+            <div class="bg-white border rounded-3xl p-8">
+                <h3 class="font-semibold text-xl mb-4">How It Works</h3>
+                <p>CompanyCam handles job-site documentation. The Media Hub handles marketing and unified publishing. This integration bridges them.</p>
+                
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="border rounded-2xl p-5">
+                        <div class="text-emerald-600 font-semibold">Phase 1: Zapier</div>
+                        <div class="text-sm mt-2">Fastest way to start. New CompanyCam photo → automatically added to the correct property gallery.</div>
+                    </div>
+                    <div class="border rounded-2xl p-5">
+                        <div class="text-emerald-600 font-semibold">Phase 2: Direct API</div>
+                        <div class="text-sm mt-2">Full control with webhooks for real-time sync and two-way capabilities.</div>
+                    </div>
+                    <div class="border rounded-2xl p-5">
+                        <div class="text-emerald-600 font-semibold">Phase 3: Full Custom</div>
+                        <div class="text-sm mt-2">Seamless "Sync from CompanyCam" button + smart tagging rules inside the Media Hub.</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <h4 class="font-semibold mb-3">Key Benefits for Drapers Homes</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex gap-x-2"><i class="fas fa-check text-emerald-500 mt-1"></i> Construction photos automatically tagged and organized</li>
+                        <li class="flex gap-x-2"><i class="fas fa-check text-emerald-500 mt-1"></i> One gallery for the full lifecycle of every spec home</li>
+                        <li class="flex gap-x-2"><i class="fas fa-check text-emerald-500 mt-1"></i> Ready for investor updates and marketing use</li>
+                        <li class="flex gap-x-2"><i class="fas fa-check text-emerald-500 mt-1"></i> Foundation for future AI-assisted tagging and reporting</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-zinc-900 text-white rounded-3xl p-8 text-sm">
+                <div class="font-mono text-emerald-400 mb-3">PRODUCTION CODE SNIPPET</div>
+                <pre class="overflow-x-auto"><code>async function syncFromCompanyCam() {
+  const response = await fetch('/api/companycam/sync', {
+    method: 'POST',
+    body: JSON.stringify({ propertySlug: '872-high-country-ln' })
+  });
+  const result = await response.json();
+  // Photos are added to gallery in real-time via Supabase
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION: PRODUCTION SETUP -->
+    <!-- ============================================ -->
+    <div id="section-production" class="section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="max-w-4xl">
+            <h2 class="heading-serif text-4xl tracking-tight mb-6">Production Setup</h2>
+            
+            <div class="space-y-8">
+                <div>
+                    <h3 class="font-semibold text-xl mb-3">Recommended Stack</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border rounded-2xl p-5">
+                            <div class="font-medium">Frontend</div>
+                            <div class="text-sm text-zinc-600">Current HTML or Next.js</div>
+                        </div>
+                        <div class="border rounded-2xl p-5">
+                            <div class="font-medium">Backend + Realtime</div>
+                            <div class="text-sm text-zinc-600">Supabase (free tier works great)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-xl mb-3">Quick Start (Supabase)</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-sm">
+                        <li>Create free Supabase project</li>
+                        <li>Create bucket <code>property-media</code></li>
+                        <li>Create table <code>property_media</code> with the schema in the guide</li>
+                        <li>Enable Realtime on the table</li>
+                        <li>Replace localStorage logic with Supabase client calls</li>
+                    </ol>
+                </div>
+                
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6">
+                    <div class="font-semibold text-emerald-800">Integration Options</div>
+                    <div class="mt-3 text-sm text-emerald-700 space-y-1">
+                        <div>• <strong>Fastest:</strong> Embed current demo as iframe on drapershomes.com</div>
+                        <div>• <strong>Best:</strong> Convert to Next.js and deploy on Vercel</div>
+                        <div>• <strong>Most flexible:</strong> Build custom backend with the provided code examples</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SECTION: FUTURE ROADMAP -->
+    <!-- ============================================ -->
+    <div id="section-roadmap" class="section max-w-screen-2xl mx-auto px-8 py-8">
+        <div class="max-w-4xl">
+            <h2 class="heading-serif text-4xl tracking-tight mb-6">Future Roadmap</h2>
+            
+            <div class="space-y-6">
+                <div class="flex gap-x-4">
+                    <div class="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center flex-shrink-0">1</div>
+                    <div>
+                        <div class="font-semibold">Instagram Direct Posting</div>
+                        <div class="text-sm text-zinc-600">One-tap posting to Instagram feed/reels with auto-generated captions from the Media Hub.</div>
+                    </div>
+                </div>
+                <div class="flex gap-x-4">
+                    <div class="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center flex-shrink-0">2</div>
+                    <div>
+                        <div class="font-semibold">3D / Virtual Tour Integration</div>
+                        <div class="text-sm text-zinc-600">Pivo or photogrammetry support with embeddable tours in the property gallery.</div>
+                    </div>
+                </div>
+                <div class="flex gap-x-4">
+                    <div class="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center flex-shrink-0">3</div>
+                    <div>
+                        <div class="font-semibold">Investor Portal Views</div>
+                        <div class="text-sm text-zinc-600">Filtered, watermarked, or time-limited access for investors.</div>
+                    </div>
+                </div>
+                <div class="flex gap-x-4">
+                    <div class="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center flex-shrink-0">4</div>
+                    <div>
+                        <div class="font-semibold">AI Enhancements</div>
+                        <div class="text-sm text-zinc-600">Virtual staging, sky replacement, and style-matched editing tailored to mountain modern homes.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" onclick="if (event.target.id === 'upload-modal') hideUploadModal()" 
+         class="hidden fixed inset-0 bg-black/60 z-[100] flex items-end lg:items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="bg-white w-full lg:w-[520px] lg:rounded-3xl rounded-t-3xl p-6 lg:p-8">
+            <div class="flex justify-between mb-6">
+                <div>
+                    <div class="font-semibold text-2xl">Add Media from iPhone</div>
+                    <div class="text-sm text-zinc-600">Instantly published to live gallery</div>
+                </div>
+                <button onclick="hideUploadModal()" class="text-3xl">×</button>
+            </div>
+            
+            <div class="space-y-3">
+                <button onclick="captureFromCamera()" class="w-full flex items-center justify-center gap-x-4 bg-zinc-900 text-white py-5 rounded-2xl">
+                    <i class="fas fa-camera text-2xl"></i>
+                    <div>Take Photo or Video</div>
+                </button>
+                
+                <label class="w-full flex items-center justify-center gap-x-4 border-2 border-dashed border-zinc-300 py-5 rounded-2xl cursor-pointer">
+                    <i class="fas fa-images text-2xl text-zinc-500"></i>
+                    <div>Choose from Photos</div>
+                    <input type="file" id="file-input" multiple accept="image/*,video/*" class="hidden" onchange="handleFileSelect(event)">
+                </label>
+            </div>
+            
+            <div class="my-5 border-t"></div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="text-xs font-semibold block mb-1">TAG</label>
+                    <select id="media-tag" class="w-full border rounded-2xl px-4 py-3 text-sm">
+                        <option value="marketing">Marketing</option>
+                        <option value="construction">Construction</option>
+                        <option value="views">Views</option>
+                        <option value="interiors">Interiors</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold block mb-1">CAPTION</label>
+                    <input id="media-caption" type="text" class="w-full border rounded-2xl px-4 py-3 text-sm" placeholder="Optional description">
+                </div>
+            </div>
+            
+            <div class="mt-6 flex gap-x-3">
+                <button onclick="hideUploadModal()" class="flex-1 py-3.5 rounded-2xl border">Cancel</button>
+                <button onclick="processSelectedFiles()" id="upload-btn" class="flex-1 py-3.5 rounded-2xl bg-emerald-600 text-white">Upload &amp; Publish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind + Demo Logic (simplified but fully functional)
+        let galleryImages = [
+            {id:1, url:'https://picsum.photos/id/1015/800/600', thumb:'https://picsum.photos/id/1015/400/300', tag:'views', caption:'Sunrise from primary deck', uploaded:'2026-06-25T14:22', uploadedBy:'Josh'},
+            {id:2, url:'https://picsum.photos/id/160/800/600', thumb:'https://picsum.photos/id/160/400/300', tag:'interiors', caption:'Great room with stone fireplace', uploaded:'2026-06-25T11:05', uploadedBy:'Team'},
+            {id:3, url:'https://picsum.photos/id/251/800/600', thumb:'https://picsum.photos/id/251/400/300', tag:'construction', caption:'Framing complete - great room view', uploaded:'2026-06-20T09:40', uploadedBy:'Field Crew'},
+        ];
+        
+        let currentFilter = 'all';
+        let selectedFiles = [];
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section-' + section).classList.add('active');
+            
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + section).classList.add('active');
+        }
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            
+            let filtered = filter === 'all' ? galleryImages : galleryImages.filter(i => i.tag === filter);
+            
+            filtered.forEach(img => {
+                const card = document.createElement('div');
+                card.className = 'media-card';
+                card.innerHTML = `
+                    <img src="${img.thumb}" class="w-full aspect-[4/3] object-cover cursor-pointer" onclick="showImageModal(${img.id})">
+                    <div class="px-4 py-3">
+                        <div class="text-sm line-clamp-2">${img.caption}</div>
+                        <div class="flex justify-between text-xs text-zinc-500 mt-2">
+                            <span>${img.uploadedBy}</span>
+                            <span class="px-2 py-0.5 bg-zinc-100 rounded text-[10px]">${img.tag}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('photo-count').textContent = galleryImages.length;
+        }
+
+        function filterGallery(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === filter);
+                b.classList.toggle('bg-zinc-900', b.dataset.filter === filter);
+                b.classList.toggle('text-white', b.dataset.filter === filter);
+            });
+            renderGallery(filter);
+        }
+
+        function showUploadModal() {
+            document.getElementById('upload-modal').classList.remove('hidden');
+            document.getElementById('upload-modal').classList.add('flex');
+        }
+        
+        function hideUploadModal() {
+            document.getElementById('upload-modal').classList.remove('flex');
+            document.getElementById('upload-modal').classList.add('hidden');
+        }
+
+        function captureFromCamera() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.capture = 'environment';
+            input.onchange = e => {
+                selectedFiles = Array.from(e.target.files);
+                processSelectedFiles();
+            };
+            input.click();
+        }
+
+        function handleFileSelect(e) {
+            selectedFiles = Array.from(e.target.files);
+        }
+
+        async function processSelectedFiles() {
+            const tag = document.getElementById('media-tag').value;
+            const caption = document.getElementById('media-caption').value || 'New media from iPhone';
+            
+            for (let file of selectedFiles) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const newImg = {
+                        id: Date.now(),
+                        url: ev.target.result,
+                        thumb: ev.target.result,
+                        tag: tag,
+                        caption: caption,
+                        uploaded: new Date().toISOString(),
+                        uploadedBy: 'Josh (iPhone)'
+                    };
+                    galleryImages.unshift(newImg);
+                    renderGallery(currentFilter);
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            hideUploadModal();
+            document.getElementById('last-updated').textContent = 'Just now';
+        }
+
+        function showImageModal(id) {
+            const img = galleryImages.find(i => i.id === id);
+            if (!img) return;
+            alert(`Full view: ${img.caption}\n\n(In production this would open a beautiful lightbox modal)`);
+        }
+
+        async function syncFromCompanyCam() {
+            if (!confirm('Import recent construction photos from CompanyCam?')) return;
+            
+            const newPhotos = [
+                {id: Date.now(), url:'https://picsum.photos/id/160/800/600', thumb:'https://picsum.photos/id/160/400/300', tag:'construction', caption:'Foundation inspection - north side', uploaded:new Date().toISOString(), uploadedBy:'Field Crew (CompanyCam)'},
+                {id: Date.now()+1, url:'https://picsum.photos/id/251/800/600', thumb:'https://picsum.photos/id/251/400/300', tag:'construction', caption:'Framing progress - great room', uploaded:new Date().toISOString(), uploadedBy:'Field Crew (CompanyCam)'}
+            ];
+            
+            galleryImages.unshift(...newPhotos);
+            renderGallery(currentFilter);
+            document.getElementById('last-updated').textContent = 'Just now';
+            alert('Successfully imported 2 photos from CompanyCam (demo mode)');
+        }
+
+        function initializeDemo() {
+            renderGallery('all');
+            
+            // Set initial active filter
+            const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+            if (allBtn) allBtn.classList.add('active', 'bg-zinc-900', 'text-white');
+            
+            // Keyboard shortcut
+            document.addEventListener('keypress', e => {
+                if (e.key === '?') showUploadModal();
+            });
+        }
+
+        function initializeTailwind() {
+            // Already handled by CDN
+        }
+
+        window.onload = function() {
+            initializeTailwind();
+            initializeDemo();
+            
+            // Show demo by default
+            document.getElementById('section-demo').classList.add('active');
+        }
+    </script>
+</body>
+</html>

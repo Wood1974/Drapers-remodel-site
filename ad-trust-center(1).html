@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ad Trust Center · Mountain Luxury by DH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#F2EEE2;          /* paper background */
+    --bone-2:#FBF8F0;        /* card */
+    --spruce:#16302A;        /* near-black green ink */
+    --spruce-2:#2C5248;      /* mid spruce */
+    --spruce-line:#cdd6cd;
+    --brass:#B0852F;         /* accent */
+    --brass-soft:#caa45a;
+    --slate:#5d6660;         /* muted text */
+    --border:#d9d3c3;
+    --redtag:#9B3D2E;        /* failed inspection */
+    --redtag-bg:#f6e4de;
+    --cond:#9a6b16;          /* conditions / brass-amber */
+    --cond-bg:#f4e9cf;
+    --clear:#2f5a3b;         /* signed off */
+    --clear-bg:#dfeadd;
+    --display:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"Inter",system-ui,-apple-system,sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bone);
+    color:var(--spruce);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    /* subtle topographic feel without an image */
+    background-image:
+      radial-gradient(circle at 15% -10%, rgba(176,133,47,.06), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(44,82,72,.07), transparent 35%);
+  }
+  a{color:inherit;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px;}
+
+  /* ---------- Masthead ---------- */
+  header.mast{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,rgba(251,248,240,.9),rgba(251,248,240,0));
+    backdrop-filter:saturate(1.1) blur(2px);
+    position:sticky;top:0;z-index:30;
+  }
+  .mast-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 12px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0;}
+  .brand .mark{
+    font-family:var(--display);font-weight:600;font-size:clamp(19px,2.4vw,23px);
+    letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  }
+  .brand .mark em{font-style:italic;color:var(--brass);}
+  .brand .sub{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--slate);border-left:1px solid var(--border);padding-left:10px;white-space:nowrap;
+  }
+  /* readiness pill */
+  .posture{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border);
+    background:var(--bone-2);border-radius:999px;padding:6px 13px 6px 9px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.02em;cursor:pointer;
+  }
+  .posture .dot{width:9px;height:9px;border-radius:50%;background:var(--clear);box-shadow:0 0 0 3px var(--clear-bg);}
+  .posture b{font-weight:600;}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{position:sticky;top:54px;z-index:25;background:var(--bone);border-bottom:1px solid var(--border);}
+  .tabs-row{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .tabs-row::-webkit-scrollbar{display:none;}
+  .tab{
+    appearance:none;background:none;border:none;cursor:pointer;white-space:nowrap;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--slate);padding:13px 14px 11px;border-bottom:2px solid transparent;
+  }
+  .tab .ix{color:var(--brass);margin-right:7px;font-weight:600;}
+  .tab[aria-selected="true"]{color:var(--spruce);border-bottom-color:var(--brass);}
+  .tab:focus-visible{outline:2px solid var(--brass);outline-offset:-2px;border-radius:4px;}
+
+  main{padding:26px 0 80px;}
+  .panel{display:none;}
+  .panel.is-active{display:block;animation:rise .35s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* ---------- Shared bits ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:0 0 8px;}
+  h1.title{font-family:var(--display);font-weight:600;font-size:clamp(26px,4.6vw,40px);line-height:1.05;letter-spacing:-.015em;margin:0 0 10px;}
+  .lede{font-size:15.5px;color:var(--slate);max-width:62ch;margin:0 0 26px;}
+  .card{background:var(--bone-2);border:1px solid var(--border);border-radius:14px;padding:18px 18px;}
+  .grid{display:grid;gap:14px;}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr;}}
+
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid transparent;}
+  .chip.clear{color:var(--clear);background:var(--clear-bg);border-color:#bcd3bf;}
+  .chip.cond{color:var(--cond);background:var(--cond-bg);border-color:#e3cf9a;}
+  .chip.redtag{color:var(--redtag);background:var(--redtag-bg);border-color:#e0b6ab;}
+
+  /* ---------- Standing (readiness) ---------- */
+  .gauge{display:flex;align-items:center;gap:18px;margin-bottom:22px;flex-wrap:wrap;}
+  .ring{--p:0;width:96px;height:96px;border-radius:50%;flex:0 0 auto;
+    background:conic-gradient(var(--brass) calc(var(--p)*1%), #e7e0cf 0);
+    display:grid;place-items:center;}
+  .ring i{width:74px;height:74px;border-radius:50%;background:var(--bone-2);display:grid;place-items:center;
+    font-family:var(--display);font-weight:600;font-size:24px;font-style:normal;}
+  .gauge .read{min-width:0;}
+  .gauge .read h2{font-family:var(--display);font-weight:600;font-size:20px;margin:0 0 2px;}
+  .gauge .read p{margin:0;color:var(--slate);font-size:14px;}
+
+  .check{display:flex;gap:13px;padding:15px 4px;border-bottom:1px solid var(--border);align-items:flex-start;}
+  .check:last-child{border-bottom:none;}
+  .box{appearance:none;flex:0 0 auto;width:24px;height:24px;border:1.5px solid var(--spruce-2);border-radius:7px;
+    background:var(--bone-2);cursor:pointer;margin-top:2px;display:grid;place-items:center;transition:.15s;}
+  .box:checked{background:var(--spruce-2);border-color:var(--spruce-2);}
+  .box:checked::after{content:"";width:6px;height:11px;border:solid var(--bone-2);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translateY(-1px);}
+  .box:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+  .check .ct{min-width:0;}
+  .check .ct h3{margin:0 0 3px;font-size:15px;font-weight:600;letter-spacing:-.005em;}
+  .check .ct p{margin:0;color:var(--slate);font-size:13.5px;}
+  .check .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin-top:6px;}
+  .check.done .ct h3{color:var(--slate);text-decoration:line-through;text-decoration-color:var(--brass-soft);}
+
+  /* ---------- Pre-flight ---------- */
+  label.fld{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:0 0 6px;}
+  input.txt,textarea.txt{width:100%;font-family:var(--body);font-size:15px;color:var(--spruce);
+    background:var(--bone);border:1px solid var(--border);border-radius:10px;padding:11px 12px;resize:vertical;}
+  input.txt:focus,textarea.txt:focus{outline:2px solid var(--brass);outline-offset:0;border-color:var(--brass);}
+  .toggles{display:grid;gap:9px;margin-top:6px;}
+  .tg{display:flex;align-items:center;gap:11px;font-size:14px;cursor:pointer;user-select:none;}
+  .tg input{position:absolute;opacity:0;width:0;height:0;}
+  .sw{flex:0 0 auto;width:40px;height:23px;border-radius:999px;background:#ddd6c5;border:1px solid var(--border);position:relative;transition:.18s;}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:var(--bone-2);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.18s;}
+  .tg input:checked + .sw{background:var(--spruce-2);}
+  .tg input:checked + .sw::after{transform:translateX(17px);}
+  .tg input:focus-visible + .sw{outline:2px solid var(--brass);outline-offset:2px;}
+  .tg .hint{color:var(--slate);font-size:12px;}
+
+  .run{appearance:none;border:none;cursor:pointer;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--spruce);color:var(--bone-2);padding:13px 22px;border-radius:10px;font-weight:500;transition:.15s;}
+  .run:hover{background:var(--spruce-2);}
+  .run:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+  .ghost{background:none;color:var(--spruce);border:1px solid var(--border);}
+  .ghost:hover{background:var(--bone);}
+
+  /* report */
+  #report{margin-top:8px;}
+  .verdict{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid var(--border);border-radius:14px;
+    background:var(--bone-2);padding:20px;margin-bottom:18px;}
+  .stamp{font-family:var(--mono);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:18px;
+    border:2.5px solid;border-radius:8px;padding:12px 16px;transform:rotate(-5deg);text-align:center;line-height:1.1;flex:0 0 auto;}
+  .stamp small{display:block;font-size:9px;letter-spacing:.18em;opacity:.8;margin-top:3px;}
+  .stamp.clear{color:var(--clear);border-color:var(--clear);background:var(--clear-bg);}
+  .stamp.cond{color:var(--cond);border-color:var(--cond);background:var(--cond-bg);}
+  .stamp.redtag{color:var(--redtag);border-color:var(--redtag);background:var(--redtag-bg);}
+  .verdict .vtext h3{font-family:var(--display);font-size:19px;font-weight:600;margin:0 0 4px;}
+  .verdict .vtext p{margin:0;color:var(--slate);font-size:14px;max-width:48ch;}
+
+  .ledger{font-family:var(--mono);font-size:13px;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .line{display:flex;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:flex-start;}
+  .line:last-child{border-bottom:none;}
+  .line:nth-child(odd){background:rgba(255,255,255,.4);}
+  .tag{flex:0 0 auto;font-size:10px;font-weight:600;letter-spacing:.07em;padding:3px 7px;border-radius:5px;margin-top:1px;min-width:74px;text-align:center;}
+  .tag.clear{color:var(--clear);background:var(--clear-bg);}
+  .tag.cond{color:var(--cond);background:var(--cond-bg);}
+  .tag.redtag{color:var(--redtag);background:var(--redtag-bg);}
+  .line .body{min-width:0;}
+  .line .body b{font-family:var(--body);font-weight:600;font-size:13.5px;}
+  .line .body span{display:block;color:var(--slate);font-family:var(--body);font-size:13px;margin-top:2px;}
+  .line .body code{font-family:var(--mono);background:var(--bone);border:1px solid var(--border);border-radius:4px;padding:0 4px;font-size:12px;}
+  .empty{font-family:var(--mono);font-size:13px;color:var(--slate);border:1px dashed var(--border);border-radius:12px;padding:26px;text-align:center;}
+
+  /* ---------- Guardrails ---------- */
+  .rail{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+  .rail:last-child{border-bottom:none;}
+  .rail .lk{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-2);
+    background:var(--spruce-2);border-radius:6px;padding:4px 9px;flex:0 0 auto;margin-top:1px;}
+  .rail .rt{min-width:0;}
+  .rail .rt h3{margin:0 0 3px;font-size:15px;font-weight:600;}
+  .rail .rt p{margin:0;color:var(--slate);font-size:13.5px;}
+
+  /* ---------- Brief ---------- */
+  .brief{display:grid;gap:14px;}
+  .bcard{border:1px solid var(--border);border-radius:14px;background:var(--bone-2);padding:17px 18px;}
+  .bcard .date{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);}
+  .bcard h3{font-family:var(--display);font-weight:600;font-size:18px;margin:5px 0 7px;letter-spacing:-.01em;}
+  .bcard p{margin:0 0 8px;font-size:14px;color:#3c443f;}
+  .bcard .do{font-size:13.5px;color:var(--spruce);background:var(--bone);border-left:3px solid var(--brass);padding:8px 11px;border-radius:0 8px 8px 0;}
+  .bcard .do b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:2px;}
+
+  .disc{margin-top:34px;font-size:12px;color:var(--slate);border-top:1px solid var(--border);padding-top:16px;line-height:1.6;}
+  .disc b{color:var(--spruce);}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+
+  @media print{
+    header.mast,nav.tabs,.actions,.disc{position:static;}
+    nav.tabs,.toggles,.run,.ghost,form .grid > .card:first-child{display:none !important;}
+    .panel{display:block !important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap mast-row">
+    <div class="brand">
+      <span class="mark">Mountain Luxury <em>by DH</em></span>
+      <span class="sub">Ad Trust Center</span>
+    </div>
+    <button class="posture" id="posture" onclick="go('standing')" aria-label="Account trust standing">
+      <span class="dot" id="postureDot"></span>
+      <span>Trust standing <b id="posturePct">—</b></span>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tabs-row" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="standing"><span class="ix">01</span>Standing</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="preflight"><span class="ix">02</span>Pre-Flight</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="guardrails"><span class="ix">03</span>Targeting</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="brief"><span class="ix">04</span>2026 Brief</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ 01 STANDING ============ -->
+  <section class="panel is-active" id="standing" role="tabpanel">
+    <p class="eyebrow">Account · Verification &amp; trust posture</p>
+    <h1 class="title">Are you in good standing with Meta?</h1>
+    <p class="lede">Meta now requires every ad account to be tied to a verified, legitimate entity, and is expanding identity verification to cover most ad revenue through 2026. Work this list once; revisit when Meta prompts you. Check items as you complete them — your standing updates live.</p>
+
+    <div class="card">
+      <div class="gauge">
+        <div class="ring" id="ring"><i id="ringPct">0%</i></div>
+        <div class="read">
+          <h2 id="standingLabel">Getting set up</h2>
+          <p id="standingNote">Complete the items below to raise your trust posture.</p>
+        </div>
+      </div>
+      <div id="checklist"></div>
+    </div>
+
+    <div class="actions">
+      <button class="run ghost" onclick="window.print()">Save sign-off sheet (PDF)</button>
+    </div>
+  </section>
+
+  <!-- ============ 02 PRE-FLIGHT ============ -->
+  <section class="panel" id="preflight" role="tabpanel">
+    <p class="eyebrow">Inspection · Run before every property ad</p>
+    <h1 class="title">Pre-flight an ad.</h1>
+    <p class="lede">Paste the headline and primary text for a Lot 14 / Lot 20 ad. The inspector scans for Fair Housing language, Special Ad Category status, AI-disclosure, and the brokerage disclosure you need as a non-licensed marketer — then issues a sign-off, a correction notice, or a red-tag.</p>
+
+    <div class="grid two">
+      <div class="card">
+        <div style="margin-bottom:14px">
+          <label class="fld" for="hl">Headline</label>
+          <input class="txt" id="hl" placeholder="Mountain-modern, framed to finish — Francis, UT" />
+        </div>
+        <div style="margin-bottom:16px">
+          <label class="fld" for="body">Primary text</label>
+          <textarea class="txt" id="body" rows="5" placeholder="Turnkey, fully staged new construction at Foothills at Francis Gate…"></textarea>
+        </div>
+        <div class="toggles">
+          <label class="tg"><input type="checkbox" id="t_cat"><span class="sw"></span><span>Declared <b>Special Ad Category: Housing</b> in Ads Manager<span class="hint"> — required for property ads</span></span></label>
+          <label class="tg"><input type="checkbox" id="t_ai"><span class="sw"></span><span>Creative uses AI-generated visuals<span class="hint"> — triggers disclosure</span></span></label>
+          <label class="tg"><input type="checkbox" id="t_eho"><span class="sw"></span><span>Equal Housing Opportunity statement included</span></label>
+          <label class="tg"><input type="checkbox" id="t_brk"><span class="sw"></span><span>Listing brokerage (Coldwell Banker) disclosed</span></label>
+        </div>
+        <div class="actions">
+          <button class="run" onclick="runCheck()">Run pre-flight check</button>
+          <button class="run ghost" onclick="copyReport()" id="copyBtn" disabled>Copy report</button>
+        </div>
+      </div>
+
+      <div class="card" id="report">
+        <div class="empty">No inspection run yet.<br>Fill in the ad on the left and run a pre-flight check.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 GUARDRAILS ============ -->
+  <section class="panel" id="guardrails" role="tabpanel">
+    <p class="eyebrow">Targeting · Locked under Housing</p>
+    <h1 class="title">What you can and can't aim.</h1>
+    <p class="lede">Once an ad is classified Housing — which Meta now auto-applies if the image shows a building, floor plan, or for-sale sign — these settings lock. Targeting isn't gone; it moves into your creative. Speak to the buyer's situation and let the right people self-select.</p>
+
+    <div class="card" id="rails"></div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="eyebrow" style="margin-bottom:10px">Move targeting into the copy</p>
+      <p style="font-size:14px;color:#3c443f;margin:0 0 4px">You can't filter by age, income, or life stage, so the message does the sorting. Write to the moment, never the protected class:</p>
+      <p style="font-size:14px;color:#3c443f;margin:8px 0 0"><span class="chip clear">say</span> &nbsp;"Trading up to a true mountain-modern build at Francis Gate?"</p>
+      <p style="font-size:14px;color:#3c443f;margin:8px 0 0"><span class="chip redtag">avoid</span> &nbsp;"Perfect for established families and executives."</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 BRIEF ============ -->
+  <section class="panel" id="brief" role="tabpanel">
+    <p class="eyebrow">Reference · What changed in 2026</p>
+    <h1 class="title">The standards, in plain terms.</h1>
+    <p class="lede">A condensed read of the 2026 Meta advertising changes that touch a luxury-home marketer. Summaries are mine; confirm specifics against Meta's Transparency Center before you rely on them.</p>
+    <div class="brief" id="briefList"></div>
+  </section>
+
+  <p class="disc">
+    <b>Not legal advice.</b> This is a working aid, not a compliance guarantee or a substitute for counsel. Fair Housing exposure is real and separate from Meta's own enforcement — when copy is borderline, have it reviewed. You market and promote homes through Mountain Luxury by DH and build them through Drapers Homes; you are not a licensed agent, so property ads should disclose the listing brokerage (Coldwell Banker) and avoid implying you provide brokerage services. Meta policies change often; re-check the 2026 Brief tab against the Transparency Center.
+  </p>
+</main>
+
+<script>
+/* ---------------- navigation ---------------- */
+function go(id){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', t.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('is-active', p.id===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.tab)));
+
+/* ---------------- 01 Standing ---------------- */
+const STANDING = [
+  {id:'legit', t:'Tie the ad account to a verified entity',
+   d:'Meta now requires every ad account to map to a legitimate business or individual. Verify Mountain Luxury by DH / Drapers Homes so a "suspicious behavior" check can\'t freeze delivery.',
+   m:'Account legitimacy · live since Mar 2026'},
+  {id:'idv', t:'Complete advertiser identity verification',
+   d:'Meta is pushing identity verification to cover ~90% of ad revenue by end of 2026. Clearing it early avoids a forced verification mid-campaign.',
+   m:'Identity verification'},
+  {id:'cat', t:'Set every property campaign to Special Ad Category: Housing',
+   d:'Property ads must run as Housing. Skipping it (or trying to dodge it) trips an "Evasion" flag and damages account health — and Meta auto-applies it from your imagery anyway.',
+   m:'Special Ad Category · enforced'},
+  {id:'ai', t:'Stand up an AI-disclosure habit',
+   d:'AI-generated creative must be disclosed. Decide your standard line now so every generated render or video carries it and Meta\'s detector has nothing to catch.',
+   m:'AI transparency · 2026 rules'},
+  {id:'dsd', t:'File the Data Source Declaration',
+   d:'Declare where lead and audience data originates (your Web3Forms capture, uploads, etc.). Part of the 2026 rollout tied to lead ads.',
+   m:'Data source declaration'},
+  {id:'vfb', t:'Decide on Verified for Business (optional)',
+   d:'Paid verification adds an on-surface trust signal and review priority. Modest uplift, not an exemption — worth it if the badge reassures $2.75M–$3.9M buyers.',
+   m:'Trust signal · optional'},
+  {id:'nap', t:'Lock consistent Page identity & NAP',
+   d:'Your name/address/phone should match across the Page, site, and directories. Consistency is a trust signal to Meta and to buyers vetting a builder.',
+   m:'Identity consistency'},
+];
+const state = {};
+function renderChecklist(){
+  const host = document.getElementById('checklist');
+  host.innerHTML = '';
+  STANDING.forEach(item=>{
+    const row = document.createElement('label');
+    row.className = 'check' + (state[item.id]?' done':'');
+    row.innerHTML = `
+      <input type="checkbox" class="box" ${state[item.id]?'checked':''} aria-label="${item.t}">
+      <span class="ct"><h3>${item.t}</h3><p>${item.d}</p><div class="meta">${item.m}</div></span>`;
+    row.querySelector('input').addEventListener('change',e=>{ state[item.id]=e.target.checked; renderChecklist(); updatePosture(); });
+    host.appendChild(row);
+  });
+}
+function updatePosture(){
+  const done = STANDING.filter(i=>state[i.id]).length;
+  const pct = Math.round(done/STANDING.length*100);
+  document.getElementById('ring').style.setProperty('--p', pct);
+  document.getElementById('ringPct').textContent = pct+'%';
+  document.getElementById('posturePct').textContent = pct+'%';
+  const dot = document.getElementById('postureDot');
+  let col = '--redtag', label='Exposed', note='Core verification still open — delivery can be frozen on a flag.';
+  if(pct>=100){col='--clear';label='In good standing';note='All trust requirements addressed. Re-check when Meta updates its standards.';}
+  else if(pct>=50){col='--cond';label='Partly covered';note='Foundational items done — close the rest before scaling spend.';}
+  dot.style.background = `var(${col})`;
+  dot.style.boxShadow = `0 0 0 3px ${col==='--clear'?'var(--clear-bg)':col==='--cond'?'var(--cond-bg)':'var(--redtag-bg)'}`;
+  document.getElementById('standingLabel').textContent = label;
+  document.getElementById('standingNote').textContent = note;
+}
+renderChecklist(); updatePosture();
+
+/* ---------------- 02 Pre-flight inspector ---------------- */
+const HARD = [
+  {re:/\bno (kids|children|childr\w*)\b/i, why:'Excluding children targets familial status — prohibited in housing ads.'},
+  {re:/\badults?[ -]only\b/i, why:'"Adults only" excludes families with children (familial status).'},
+  {re:/\b(perfect|ideal|great|designed|built|made|suited|tailored)\s+for\s+(a\s+)?(famil\w*|professional\w*|executive\w*|single\w*|bachelor\w*|couple\w*|retir\w*|empty[ -]?nester\w*|young\b|mature\b|senior\w*)/i,
+   why:'Buyer-directed phrasing implies a preference for a protected class. Describe the home, not who should live in it.'},
+  {re:/\bfamily[ -]friendly\b/i, why:'"Family-friendly" signals a familial-status preference.'},
+  {re:/\b(christian|catholic|jewish|muslim|church[ -]going)\b/i, why:'Religious references are prohibited in housing ads.'},
+  {re:/\b(able[ -]bodied|no disab\w*|must be (healthy|fit)|english[ -]speaking)\b/i, why:'References to disability or national origin are prohibited.'},
+  {re:/\b(empty[ -]?nesters?|bachelor pad|singles only|newlyweds?)\b/i, why:'Targets a familial-status or life-stage group.'},
+  {re:/\b(white|black|hispanic|asian|latino|caucasian)\s+(only|preferred|neighborhood|community)\b/i, why:'Race/national-origin references are prohibited.'},
+];
+const SOFT = [
+  {re:/\b(safe|secure)\s+(neighborhood|area|community|street)\b/i, why:'"Safe/secure neighborhood" can proxy for protected classes. Prefer factual specifics.'},
+  {re:/\b(good|great|top|excellent|best)\s+schools?\b/i, why:'School-quality claims can proxy for familial status. Use sparingly or omit.'},
+  {re:/\b(exclusive|private|prestigious|restricted)\s+(community|enclave|neighborhood|gated)\b/i, why:'"Exclusive / restricted" can imply exclusion. Describe amenities instead.'},
+  {re:/\b(walk\w*|short walk|steps)\s+(distance\s+)?to\s+(a\s+)?(church|temple|mosque|synagogue)\b/i, why:'Naming houses of worship as a selling point signals religious preference.'},
+  {re:/\bquiet,?\s+(mature|established)\s+(area|neighborhood|community)\b/i, why:'Can read as a familial-status signal — confirm intent.'},
+];
+const SELFREP = /\b(my listing|list with me|contact me to (buy|tour)|i('| a)?ll sell you|buy direct from (the )?builder and skip)\b/i;
+
+let lastReport = null;
+function runCheck(){
+  const hl = document.getElementById('hl').value.trim();
+  const body = document.getElementById('body').value.trim();
+  const text = (hl+' '+body).trim();
+  const has = id => document.getElementById(id).checked;
+
+  // auto-detect satisfied conditions in the copy itself
+  const ehoInCopy = /\bequal (housing|opportunity)\b/i.test(text);
+  const aiDiscInCopy = /\b(ai[- ]generated|created with ai|made with ai|ai image|generative ai)\b/i.test(text);
+
+  const lines = [];
+  const push = (state,head,detail)=>lines.push({state,head,detail});
+
+  if(!text){ push('redtag','No ad to inspect','Add a headline or primary text, then run the check.'); }
+
+  // 1. Special Ad Category
+  if(has('t_cat')) push('clear','Special Ad Category: Housing declared','Targeting limits will apply automatically — see the Targeting tab.');
+  else push('redtag','Housing category not declared','Property ads must run as Housing. Running standard risks an Evasion flag and account-health damage; Meta will likely auto-classify it anyway. Set it in Ads Manager.');
+
+  // 2. Fair Housing — hard
+  let hardHits=0;
+  if(text) HARD.forEach(p=>{const m=text.match(p.re); if(m){hardHits++; push('redtag','Prohibited language: "'+m[0].trim()+'"', p.why);}});
+
+  // 3. Fair Housing — soft
+  let softHits=0;
+  if(text) SOFT.forEach(p=>{const m=text.match(p.re); if(m){softHits++; push('cond','Review language: "'+m[0].trim()+'"', p.why);}});
+
+  // 4. self-representation (non-licensed)
+  if(text && SELFREP.test(text)) push('cond','Reads like brokerage / agent representation','You market and build, but the sale is brokered. Reword so you\'re not implying you\'re the listing agent; route buyers to Coldwell Banker.');
+
+  // 5. AI disclosure
+  if(has('t_ai')){
+    if(aiDiscInCopy) push('clear','AI disclosure present','Generated-content disclosure detected in the copy.');
+    else push('cond','AI creative used without disclosure','Add a clear AI-generated disclosure and keep Meta\'s AI label on the asset.');
+  }
+
+  // 6. Equal Housing
+  if(has('t_eho')||ehoInCopy) push('clear','Equal Housing Opportunity present','Good trust + Fair Housing signal.');
+  else push('cond','No Equal Housing Opportunity statement','Add an Equal Housing Opportunity line — expected on housing creative and a clean trust signal.');
+
+  // 7. Brokerage disclosure
+  if(has('t_brk')) push('clear','Listing brokerage disclosed','Coldwell Banker noted — keeps you clear of implying unlicensed brokerage.');
+  else push('cond','Listing brokerage not disclosed','Name the listing brokerage (Coldwell Banker). As a non-licensed marketer, this keeps the ad honest about who transacts.');
+
+  // 8. standing targeting reminder
+  push('clear','Targeting will auto-limit','Age 18–65+, all genders, ≥15-mi radius, no ZIP, no exclusions, Special Ad Audiences (not Lookalikes). Put your "targeting" in the copy.');
+
+  // verdict
+  const anyRed = lines.some(l=>l.state==='redtag');
+  const anyCond = lines.some(l=>l.state==='cond');
+  let verdict = anyRed ? 'redtag' : anyCond ? 'cond' : 'clear';
+
+  renderReport(verdict, lines, {hl,body});
+}
+
+function renderReport(verdict, lines, src){
+  const stampMap = {
+    clear:{label:'Signed off', sub:'Cleared to launch', h:'Cleared for launch', p:'Nothing blocking. Keep the disclosures on the asset and you\'re good to publish.'},
+    cond:{label:'Conditions', sub:'Correction notice', h:'Passed with conditions', p:'No hard violations, but fix the flagged items below before launch — each one is a real rejection or trust risk.'},
+    redtag:{label:'Red-tagged', sub:'Do not launch', h:'Red-tagged — do not launch', p:'At least one item will get the ad rejected or carries Fair Housing exposure. Clear every red line, then re-run.'}
+  };
+  const v = stampMap[verdict];
+  const rep = document.getElementById('report');
+  let html = `<div class="verdict">
+      <div class="stamp ${verdict}">${v.label}<small>${v.sub}</small></div>
+      <div class="vtext"><h3>${v.h}</h3><p>${v.p}</p></div>
+    </div><div class="ledger">`;
+  lines.forEach(l=>{
+    const tagTxt = l.state==='clear'?'CLEAR':l.state==='cond'?'FIX':'RED-TAG';
+    html += `<div class="line"><span class="tag ${l.state}">${tagTxt}</span>
+      <div class="body"><b>${esc(l.head)}</b><span>${esc(l.detail)}</span></div></div>`;
+  });
+  html += `</div>`;
+  rep.innerHTML = html;
+
+  // plaintext for copy
+  let txt = `MOUNTAIN LUXURY BY DH — AD PRE-FLIGHT\nVerdict: ${v.label.toUpperCase()} (${v.sub})\n`;
+  if(src.hl) txt += `Headline: ${src.hl}\n`;
+  txt += `\n`;
+  lines.forEach(l=>{ const t=l.state==='clear'?'[CLEAR] ':l.state==='cond'?'[FIX]   ':'[RED]   '; txt+=`${t}${l.head}\n        ${l.detail}\n`; });
+  lastReport = txt;
+  document.getElementById('copyBtn').disabled = false;
+}
+function copyReport(){
+  if(!lastReport) return;
+  navigator.clipboard.writeText(lastReport).then(()=>{
+    const b=document.getElementById('copyBtn'); const o=b.textContent; b.textContent='Copied'; setTimeout(()=>b.textContent=o,1400);
+  }).catch(()=>{});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---------------- 03 Guardrails ---------------- */
+const RAILS = [
+  {k:'Age', v:'Locked to 18–65+. You cannot narrow by age — none of it.'},
+  {k:'Gender', v:'All genders, always included. No gender targeting.'},
+  {k:'ZIP / radius', v:'No ZIP-code targeting. Location is radius-based with a 15-mile minimum in the U.S.'},
+  {k:'Detailed', v:'No interest, behavior, income, or life-stage targeting, and no audience exclusions.'},
+  {k:'Lookalikes', v:'Lookalike Audiences are out. Use Special Ad Audiences — broader, compliant.'},
+  {k:'Auto-detect', v:'Meta classifies from imagery too. A building, floor plan, or "for sale" sign applies Housing on its own.'},
+  {k:'Evasion', v:'Wording or structuring an ad to dodge the category is flagged as Evasion and hurts account health.'},
+];
+(function(){const h=document.getElementById('rails');RAILS.forEach(r=>{const d=document.createElement('div');d.className='rail';d.innerHTML=`<span class="lk">${r.k}</span><div class="rt"><p style="color:#3c443f;font-size:14px;margin:0">${r.v}</p></div>`;h.appendChild(d);});})();
+
+/* ---------------- 04 Brief ---------------- */
+const BRIEF = [
+  {date:'Mar 27, 2026 · live', t:'Ad accounts must be a verified, legitimate entity',
+   p:'Meta codified that every ad account maps to a real business or person, with a "suspicious behavior" clause that can force identity checks on any flagged account — often without warning, pausing delivery.',
+   do:'Verify Mountain Luxury by DH / Drapers Homes now, before a flag freezes a live campaign.'},
+  {date:'Through 2026 · expanding', t:'Advertiser verification scaling to ~90% of ad revenue',
+   p:'Meta is widening identity verification from roughly 70% toward 90% of ad revenue, closing the gap with Google and TikTok. Scam-adjacent verticals get extra scrutiny.',
+   do:'Clear identity verification proactively so you\'re never blocked mid-flight.'},
+  {date:'Apr 15, 2026', t:'Verified for Business expanded — trust signals + disclosures',
+   p:'Paid verification now carries on-surface trust signals and ongoing disclosure duties. It lifts review priority and user trust modestly but never exempts you from policy.',
+   do:'Optional. Worth it if a verified badge reassures high-ticket buyers.'},
+  {date:'2026 enforcement', t:'Housing (HEC) Special Ad Category — multimodal detection',
+   p:'Property ads must declare Housing, which locks targeting (18–65+, all genders, ≥15-mi radius, no ZIP, no exclusions, no Lookalikes). Meta now reads your images too — exteriors, floor plans, for-sale signs auto-apply the category. Dodging it trips an Evasion flag.',
+   do:'Declare Housing on every Lot campaign and move targeting into the creative.'},
+  {date:'Fair Housing · standing', t:'No discriminatory language — including proxies',
+   p:'Copy can\'t state or imply a preference by protected class. Buyer-directed lines ("ideal for families/professionals") and proxies ("safe neighborhood", "good schools") draw rejections and Fair Housing exposure that exists independent of Meta.',
+   do:'Run every ad through Pre-Flight; write to the buyer\'s moment, not their identity.'},
+  {date:'2026 · 47-rule wave', t:'Mandatory AI-content disclosure',
+   p:'AI-generated visuals must be labeled, and Meta\'s detector increasingly catches undisclosed AI automatically, risking disapproval or account flags. A Data Source Declaration for lead/audience data is also rolling out.',
+   do:'Disclose generated creative by default; file your data sources.'},
+];
+(function(){const h=document.getElementById('briefList');BRIEF.forEach(b=>{const d=document.createElement('div');d.className='bcard';d.innerHTML=`<div class="date">${b.date}</div><h3>${b.t}</h3><p>${b.p}</p><div class="do"><b>Your move</b>${b.do}</div>`;h.appendChild(d);});})();
+</script>
+</body>
+</html>
