@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snow-Melt System Standard — Mountain Luxury by DH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce:#20302b; --spruce-deep:#16221e;
+    --brass:#b08a3e; --brass-lite:#c9a75a;
+    --bone:#f4efe4; --bone-warm:#ece4d2;
+    --ink:#2a2f2c; --muted:#6a726c; --line:#d8cfba;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bone-warm);color:var(--ink);line-height:1.5;padding:24px 16px;display:flex;justify-content:center}
+  .sheet{width:100%;max-width:760px;background:var(--bone);border:1px solid var(--line);box-shadow:0 20px 60px rgba(22,34,30,.14)}
+
+  .head{background:var(--spruce);color:var(--bone);padding:30px 40px 26px;position:relative;overflow:hidden}
+  .head::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(201,167,90,.20), transparent 62%)}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-lite);font-weight:600;margin-bottom:14px}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:38px;line-height:1.02;letter-spacing:-.01em;color:#fff;max-width:15ch}
+  h1 em{font-style:italic;color:var(--brass-lite)}
+  .lede{margin-top:14px;max-width:56ch;font-size:14.5px;color:#d6ddd6;position:relative;z-index:1}
+  .brandbar{display:flex;align-items:baseline;gap:10px;margin-top:22px;font-size:12px;letter-spacing:.04em;color:#aeb9b1}
+  .brandbar strong{color:var(--bone);font-weight:600}
+  .brandbar span{color:var(--brass-lite)}
+
+  .body{padding:30px 40px 34px}
+  .section-label{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .section-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .intro{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--spruce);margin-bottom:8px;letter-spacing:-.01em}
+  p.sub{font-size:14.5px;color:var(--ink);max-width:64ch;margin-bottom:28px}
+
+  /* Spec plate */
+  .plate{border:1px solid var(--spruce);margin-bottom:28px}
+  .plate .plate-head{background:var(--spruce);color:var(--bone);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:10px 18px;display:flex;justify-content:space-between}
+  .plate .plate-head span{color:var(--brass-lite)}
+  .rows{display:grid;grid-template-columns:1fr 1fr}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 18px;border-bottom:1px solid var(--line)}
+  .rows .row:nth-child(odd){border-right:1px solid var(--line)}
+  .row .k{font-size:12.5px;color:var(--muted)}
+  .row .v{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--spruce);font-weight:500;text-align:right}
+  @media(max-width:560px){.rows{grid-template-columns:1fr}.rows .row:nth-child(odd){border-right:none}}
+
+  /* why three */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+  .why .c{border-top:2px solid var(--brass);padding-top:12px}
+  .why .n{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--spruce);margin-bottom:6px}
+  .why p{font-size:12.5px;color:var(--muted);line-height:1.45}
+  @media(max-width:560px){.why{grid-template-columns:1fr;gap:16px}}
+
+  .decide{background:#fbf8f0;border:1px solid var(--line);padding:16px 20px;margin-bottom:26px;font-size:13px;color:var(--ink)}
+  .decide b{color:var(--spruce);font-family:'Fraunces',serif}
+  .decide .split{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+  .decide h4{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:5px}
+  .decide p{font-size:12.5px;color:var(--muted);line-height:1.45}
+  @media(max-width:560px){.decide .split{grid-template-columns:1fr;gap:12px}}
+
+  .foot{border-top:2px solid var(--brass);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .foot .who .name{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--spruce)}
+  .foot .who .role{color:var(--muted);font-size:12px;margin-top:2px}
+  .foot .contact{font-size:12.5px;text-align:right}
+  .foot .contact span{color:var(--brass);font-weight:600}
+
+  @media print{body{background:#fff;padding:0}.sheet{box-shadow:none;border:none;max-width:100%}}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="head">
+      <div class="eyebrow">Snow-Melt System Standard · Built for 411" a year</div>
+      <h1>The driveway that <em>clears itself</em> — engineered, not guessed.</h1>
+      <p class="lede">Most "heated driveways" are a spool of cable and hope. We specify the system the Wasatch Back actually demands: sized to the snow load, tied to the home's boiler, and controllable from your phone in Manhattan or Miami.</p>
+      <div class="brandbar"><strong>Mountain Luxury by DH</strong><span>·</span>Park City · Kamas · Francis · Heber</div>
+    </header>
+
+    <div class="body">
+      <div class="intro">Our specified standard for new-construction driveways.</div>
+      <p class="sub">Laid before the pour, on a system designed to leave a dry surface through a Park City storm — then shut itself off the moment it's done.</p>
+
+      <div class="section-label">The specification</div>
+      <div class="plate">
+        <div class="plate-head"><span>Mountain Luxury by DH</span><span>Snow-Melt · Class I Residential</span></div>
+        <div class="rows">
+          <div class="row"><span class="k">Core system</span><span class="v">HYDRONIC · PEX-A</span></div>
+          <div class="row"><span class="k">Design load</span><span class="v">150–200 BTU/hr·ft²</span></div>
+          <div class="row"><span class="k">Tubing</span><span class="v">½"–¾" @ 6" O.C.</span></div>
+          <div class="row"><span class="k">Heat source</span><span class="v">CONDENSING BOILER</span></div>
+          <div class="row"><span class="k">Circuits</span><span class="v">ZONED · SS MANIFOLD</span></div>
+          <div class="row"><span class="k">Under-slab</span><span class="v">R-10 RIGID INSUL.</span></div>
+          <div class="row"><span class="k">Control</span><span class="v">tekmar 670 WiFi</span></div>
+          <div class="row"><span class="k">Activation</span><span class="v">AUTO SLAB SENSOR</span></div>
+          <div class="row"><span class="k">Remote</span><span class="v">PHONE APP · MONITOR</span></div>
+          <div class="row"><span class="k">Depth to surface</span><span class="v">2–4 IN.</span></div>
+        </div>
+      </div>
+
+      <div class="section-label">Why this, not just any heated driveway</div>
+      <div class="why">
+        <div class="c">
+          <div class="n">Right heat for the load</div>
+          <p>Over a large mountain driveway, a gas-fired hydronic system delivers the required BTUs far cheaper than resistance cable — and taps the boiler your home already has for radiant floors.</p>
+        </div>
+        <div class="c">
+          <div class="n">A brain, not a switch</div>
+          <p>An automatic slab sensor runs the system only when snow is actually falling — cutting operating cost dramatically — and lets an absentee owner watch and control it from anywhere.</p>
+        </div>
+        <div class="c">
+          <div class="n">Built in before the pour</div>
+          <p>Installed at slab stage, not cut into cured concrete later. No retrofit penalty, no seams, no callbacks — and it lasts the 50-year life of the home.</p>
+        </div>
+      </div>
+
+      <div class="section-label">When we specify electric instead</div>
+      <div class="decide">
+        <b>Hydronic is our default — electric is the right call in specific cases.</b>
+        <div class="split">
+          <div>
+            <h4>We go hydronic when</h4>
+            <p>New build, large or steep driveway, whole-property coverage, or a home with a boiler already on site. The season-long operating economics win.</p>
+          </div>
+          <div>
+            <h4>We go electric when</h4>
+            <p>Retrofit into existing concrete, tire-track-only coverage, small entry aprons and walkways, or no boiler on site. Lower first cost, instant heat, same smart control.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="who">
+          <div class="name">Joshua Woodall</div>
+          <div class="role">Business Development · Mountain Luxury by DH</div>
+        </div>
+        <div class="contact">Spec a driveway with us —<br><span>woodalljosh128@gmail.com</span> · 435-671-5697</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Drapers Remodel — Leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce:#1C2A24;--spruce-2:#26382F;--spruce-line:#37493F;
+    --brass:#B98C46;--brass-soft:#C9A66B;
+    --bone:#F3EDE1;--sand:#E6DCC8;--paper:#FBF8F1;
+    --ink:#17211C;--ink-soft:#5A655D;--bone-soft:#CFC8B8;
+    /* status colors */
+    --s-new:#3E6CB5;--s-texted:#4F86C6;--s-follow:#C08A2E;
+    --s-replied:#B98C46;--s-booked:#3E8E5A;--s-closed:#8A8F89;--s-dupe:#A9ABA6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bone);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    padding-bottom:24px}
+  h1,h2,h3,.num{font-family:"Fraunces",Georgia,serif;letter-spacing:-.01em;margin:0}
+  .mono{font-family:"Spline Sans Mono",monospace}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:30;background:var(--spruce);color:var(--bone);
+    border-bottom:1px solid var(--spruce-line)}
+  .bar{max-width:920px;margin:0 auto;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:.55em}
+  .brand .m{width:28px;height:28px;border-radius:7px;background:var(--brass);color:#1a130a;
+    display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:1rem}
+  .brand b{font-family:"Fraunces",serif;font-weight:600;font-size:1.04rem}
+  .brand small{display:block;font-family:"Spline Sans Mono",monospace;font-size:.54rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--bone-soft);margin-top:-2px}
+  .refresh{background:transparent;border:1px solid var(--spruce-line);color:var(--bone-soft);
+    border-radius:8px;padding:7px 9px;font-size:.78rem;display:flex;align-items:center;gap:6px}
+  .refresh:hover{border-color:var(--brass)}
+
+  /* stats */
+  .stats{max-width:920px;margin:0 auto;padding:14px 16px 4px;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:10px}
+  .stat{background:var(--paper);border:1px solid var(--sand);border-radius:12px;padding:12px 12px}
+  .stat .num{font-size:1.5rem;font-weight:600;line-height:1}
+  .stat .lab{font-family:"Spline Sans Mono",monospace;font-size:.6rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+  .stat.hot{background:#fdf6ea;border-color:var(--brass)}
+  .stat.hot .num{color:var(--brass)}
+  @media(max-width:620px){
+    .stats{grid-template-columns:1fr 1fr}
+    .stat .num{font-size:1.35rem}
+  }
+
+  /* controls */
+  .controls{max-width:920px;margin:0 auto;padding:12px 16px 4px}
+  .search{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--sand);
+    background:#fff;font:inherit}
+  .search:focus{outline:none;border-color:var(--brass)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;border:1.5px solid var(--sand);background:var(--paper);
+    color:var(--ink-soft);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600}
+  .chip[aria-pressed="true"]{background:var(--spruce);color:var(--bone);border-color:var(--spruce)}
+  .chip.replied[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:#1a130a}
+
+  /* list */
+  .list{max-width:920px;margin:0 auto;padding:6px 16px}
+  .card{background:var(--paper);border:1px solid var(--sand);border-radius:14px;
+    padding:15px 16px;margin-bottom:11px;display:flex;gap:12px;align-items:flex-start;
+    transition:box-shadow .15s ease,transform .12s ease}
+  .card:hover{box-shadow:0 14px 30px -22px rgba(23,33,28,.5)}
+  .card.replied{border-color:var(--brass);background:#fdf7ec}
+  .card .body{flex:1;min-width:0;cursor:pointer}
+  .card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .name{font-weight:700;font-size:1.04rem}
+  .pill{font-family:"Spline Sans Mono",monospace;font-size:.62rem;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff}
+  .meta{color:var(--ink-soft);font-size:.9rem;margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .meta .proj{font-weight:600;color:var(--ink)}
+  .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-soft);opacity:.5}
+  .ago{font-family:"Spline Sans Mono",monospace;font-size:.72rem;color:var(--ink-soft)}
+  .val{font-family:"Fraunces",serif;font-weight:600}
+  .qa{display:flex;flex-direction:column;gap:8px}
+  .ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--sand);background:#fff;
+    display:grid;place-items:center;text-decoration:none;color:var(--spruce);font-size:1.05rem}
+  .ic:hover{border-color:var(--brass);color:var(--brass)}
+  .ic.brass{background:var(--brass);border-color:var(--brass);color:#1a130a}
+
+  .empty{text-align:center;color:var(--ink-soft);padding:54px 20px}
+  .empty .num{font-size:2rem;color:var(--sand)}
+
+  /* banner */
+  .banner{max-width:920px;margin:10px auto 0;padding:9px 16px;border-radius:10px;
+    font-size:.82rem;font-weight:600;display:none}
+  .banner.demo{display:block;background:#fdf6ea;border:1px solid var(--brass);color:#7a5a1d;
+    margin-left:16px;margin-right:16px}
+
+  /* modal */
+  .scrim{position:fixed;inset:0;background:rgba(20,28,24,.55);z-index:50;display:none;
+    align-items:flex-end;justify-content:center}
+  .scrim.open{display:flex}
+  .sheet{background:var(--bone);width:100%;max-width:560px;max-height:92vh;overflow:auto;
+    border-radius:20px 20px 0 0;padding:20px 20px 28px;animation:up .22s ease}
+  @media(min-width:600px){.scrim{align-items:center}.sheet{border-radius:18px}}
+  @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet h2{font-size:1.5rem;font-weight:600}
+  .sheet .sub{color:var(--ink-soft);font-size:.92rem;margin-top:2px}
+  .sheet-actions{display:flex;gap:10px;margin:16px 0 18px}
+  .sheet-actions a{flex:1;text-decoration:none;text-align:center;border-radius:11px;
+    padding:12px;font-weight:600;border:1.5px solid var(--spruce);color:var(--spruce)}
+  .sheet-actions a.brass{background:var(--brass);border-color:var(--brass);color:#1a130a}
+  .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .f label{display:block;font-family:"Spline Sans Mono",monospace;font-size:.64rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .f select,.f input,.f textarea{width:100%;padding:11px 12px;border-radius:10px;
+    border:1.5px solid var(--sand);background:#fff;font:inherit}
+  .f textarea{min-height:90px;resize:vertical}
+  .detail-block{background:var(--paper);border:1px solid var(--sand);border-radius:12px;
+    padding:14px;margin-bottom:14px;font-size:.93rem;white-space:pre-wrap;color:var(--ink)}
+  .save{width:100%;background:var(--spruce);color:var(--bone);border:none;border-radius:12px;
+    padding:14px;font-weight:600;font-size:1rem}
+  .save:hover{background:var(--spruce-2)}
+  .close{background:none;border:none;font-size:1.5rem;color:var(--ink-soft);line-height:1}
+
+  /* login */
+  .login{position:fixed;inset:0;background:var(--spruce);z-index:80;display:none;
+    flex-direction:column;align-items:center;justify-content:center;padding:24px;color:var(--bone)}
+  .login.open{display:flex}
+  .login .m{width:46px;height:46px;border-radius:11px;background:var(--brass);color:#1a130a;
+    display:grid;place-items:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.5rem;margin-bottom:16px}
+  .login h2{font-size:1.4rem}
+  .login p{color:var(--bone-soft);font-size:.9rem;margin:6px 0 18px}
+  .login input{width:100%;max-width:320px;padding:13px 14px;border-radius:11px;border:none;font:inherit;text-align:center}
+  .login button{margin-top:12px;background:var(--brass);color:#1a130a;border:none;
+    border-radius:11px;padding:13px 26px;font-weight:600}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:var(--spruce);color:var(--bone);padding:12px 18px;border-radius:11px;
+    font-size:.9rem;font-weight:600;opacity:0;transition:.25s;z-index:90;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <span class="m">D</span>
+      <span><b>Leads</b><small>Drapers Remodel</small></span>
+    </div>
+    <button class="refresh" id="refreshBtn">↻ <span id="refreshTxt">Refresh</span></button>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+<div class="banner demo" id="demoBanner">Demo preview — connect to your server to see live leads and save changes.</div>
+
+<div class="controls">
+  <input class="search" id="search" placeholder="Search name, phone, town…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="list" id="list"></div>
+
+<!-- detail sheet -->
+<div class="scrim" id="scrim">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<!-- login -->
+<div class="login" id="login">
+  <span class="m">D</span>
+  <h2>Drapers Leads</h2>
+  <p>Enter your dashboard token</p>
+  <input id="tokenInput" type="password" placeholder="Token" autocomplete="off">
+  <button id="tokenBtn">Open dashboard</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const FILTERS = [
+  {k:"all",label:"All"},
+  {k:"replied",label:"Replied",hot:true},
+  {k:"new",label:"New"},
+  {k:"texted",label:"Texted"},
+  {k:"following_up",label:"Following up"},
+  {k:"booked",label:"Booked"},
+  {k:"closed",label:"Closed"},
+];
+const STATUS_OPTS = ["new","texted","nudged_1","replied","booked","closed"];
+const STATUS_LABEL = {new:"New",texted:"Texted",nudged_1:"Following up",nudged_2:"Following up",
+  replied:"Replied",booked:"Booked",closed:"Closed",duplicate:"Duplicate"};
+const STATUS_COLOR = {new:"var(--s-new)",texted:"var(--s-texted)",nudged_1:"var(--s-follow)",
+  nudged_2:"var(--s-follow)",replied:"var(--s-replied)",booked:"var(--s-booked)",
+  closed:"var(--s-closed)",duplicate:"var(--s-dupe)"};
+
+let state = {filter:"all", q:"", leads:[], demo:false, token:""};
+
+// ---- token (session only; safe-guarded so the in-chat preview never errors)
+try{ state.token = sessionStorage.getItem("dashToken") || ""; }catch(e){}
+
+const $ = s => document.querySelector(s);
+function money(n){ if(n==null||n==="") return ""; return "$"+Math.round(n).toLocaleString(); }
+function ago(ts){
+  if(!ts) return "";
+  const s=Math.floor(Date.now()/1000-ts);
+  if(s<60) return "just now";
+  if(s<3600) return Math.floor(s/60)+"m ago";
+  if(s<86400) return Math.floor(s/3600)+"h ago";
+  return Math.floor(s/86400)+"d ago";
+}
+function telHref(p){ return "tel:"+(p||"").replace(/[^\d+]/g,""); }
+function smsHref(p){ return "sms:"+(p||"").replace(/[^\d+]/g,""); }
+
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+// ---- DEMO DATA (only used when the API can't be reached) ----
+const DEMO = [
+  {id:7,name:"Megan Hollis",phone:"+14355550142",email:"megan@example.com",project_type:"Kitchen",town:"Kamas 84036",details:"Full gut, want to open up to the great room. Hoping to start before fall.",status:"replied",value:78000,notes:"",created_at:Date.now()/1000-1800,updated_at:Date.now()/1000-600},
+  {id:6,name:"Dave Renner",phone:"+14355550199",email:"dave@example.com",project_type:"Basement",town:"Heber 84032",details:"Finish ~1100 sqft, guest suite + gym.",status:"new",value:null,notes:"",created_at:Date.now()/1000-3000,updated_at:Date.now()/1000-3000},
+  {id:5,name:"The Caldwells",phone:"+14355550177",email:"caldwell@example.com",project_type:"Whole-home",town:"Midway 84049",details:"Dated 90s build, want it brought current throughout.",status:"texted",value:240000,notes:"Big one. Pulled comps.",created_at:Date.now()/1000-7200,updated_at:Date.now()/1000-7000},
+  {id:4,name:"Priya Shah",phone:"+14355550110",email:"priya@example.com",project_type:"Bathroom",town:"Park City 84060",details:"Primary bath, heated floors, walk-in shower.",status:"nudged_1",value:42000,notes:"",created_at:Date.now()/1000-90000,updated_at:Date.now()/1000-30000},
+  {id:3,name:"Tom Bridger",phone:"+14355550133",email:"tom@example.com",project_type:"Addition",town:"Francis 84036",details:"Mudroom + bedroom addition off the north side.",status:"booked",value:165000,notes:"Walkthrough booked Tue 10am. Deposit in.",created_at:Date.now()/1000-260000,updated_at:Date.now()/1000-120000},
+  {id:2,name:"Anna Whitlock",phone:"+14355550155",email:"anna@example.com",project_type:"Kitchen",town:"Oakley 84055",details:"Cabinets + island, keeping footprint.",status:"closed",value:null,notes:"Went with another GC on price.",created_at:Date.now()/1000-600000,updated_at:Date.now()/1000-500000},
+];
+
+// ---- data ----
+async function api(path, opts={}){
+  opts.headers = Object.assign({"Content-Type":"application/json"}, opts.headers||{});
+  if(state.token) opts.headers["X-Dash-Token"]=state.token;
+  const r = await fetch(path, opts);
+  if(r.status===401){ showLogin(); throw new Error("unauthorized"); }
+  return r.json();
+}
+
+async function load(){
+  const params = new URLSearchParams();
+  if(state.filter!=="all") params.set("status", state.filter);
+  if(state.q) params.set("q", state.q);
+  try{
+    const data = await api("/api/leads?"+params.toString());
+    state.demo=false; $("#demoBanner").classList.remove("demo");
+    render(data.leads, data.stats);
+  }catch(e){
+    if(e.message==="unauthorized") return;
+    // no server reachable -> demo mode
+    state.demo=true; $("#demoBanner").classList.add("demo");
+    let leads = DEMO.slice();
+    if(state.filter!=="all"){
+      leads = leads.filter(l => state.filter==="following_up"
+        ? ["nudged_1","nudged_2"].includes(l.status) : l.status===state.filter);
+    }
+    if(state.q){ const q=state.q.toLowerCase();
+      leads = leads.filter(l => (l.name+l.phone+l.town+l.email).toLowerCase().includes(q)); }
+    render(leads, demoStats());
+  }
+}
+function demoStats(){
+  let s={total:DEMO.length,new_today:0,awaiting:0,booked:0,pipeline_value:0,won_value:0};
+  DEMO.forEach(l=>{
+    if(Date.now()/1000-l.created_at < 86400) s.new_today++;
+    if(["new","texted","nudged_1","nudged_2","replied"].includes(l.status)){s.awaiting++;s.pipeline_value+=l.value||0;}
+    if(l.status==="booked"){s.booked++;s.won_value+=l.value||0;}
+  });
+  return s;
+}
+
+// ---- render ----
+function render(leads, stats){
+  state.leads = leads;
+  // stats
+  $("#stats").innerHTML = `
+    <div class="stat"><div class="num">${stats.new_today}</div><div class="lab">New today</div></div>
+    <div class="stat ${stats.awaiting?'hot':''}"><div class="num">${stats.awaiting}</div><div class="lab">Awaiting reply</div></div>
+    <div class="stat"><div class="num">${stats.booked}</div><div class="lab">Booked</div></div>
+    <div class="stat"><div class="num" style="font-size:1.15rem">${money(stats.pipeline_value)||'$0'}</div><div class="lab">Pipeline</div></div>`;
+  // list
+  const list = $("#list");
+  if(!leads.length){
+    list.innerHTML = `<div class="empty"><div class="num">—</div><p>No leads here yet.</p></div>`;
+    return;
+  }
+  list.innerHTML = leads.map(l=>`
+    <div class="card ${l.status==='replied'?'replied':''}">
+      <div class="body" data-id="${l.id}">
+        <div class="top">
+          <span class="name">${esc(l.name)||'No name'}</span>
+          <span class="pill" style="background:${STATUS_COLOR[l.status]||'#888'}">${STATUS_LABEL[l.status]||l.status}</span>
+        </div>
+        <div class="meta">
+          <span class="proj">${esc(l.project_type)||'—'}</span>
+          <span class="dot"></span><span>${esc(l.town)||''}</span>
+          ${l.value?`<span class="dot"></span><span class="val">${money(l.value)}</span>`:''}
+        </div>
+        <div class="meta"><span class="ago">${ago(l.created_at)}</span></div>
+      </div>
+      <div class="qa">
+        <a class="ic brass" href="${telHref(l.phone)}" aria-label="Call">✆</a>
+        <a class="ic" href="${smsHref(l.phone)}" aria-label="Text">✉</a>
+      </div>
+    </div>`).join("");
+  list.querySelectorAll(".body").forEach(b=>b.addEventListener("click",()=>openSheet(+b.dataset.id)));
+}
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+// ---- detail sheet ----
+function openSheet(id){
+  const l = state.leads.find(x=>x.id===id); if(!l) return;
+  $("#sheet").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><h2>${esc(l.name)||'Lead'}</h2>
+        <div class="sub">${esc(l.project_type)||''} · ${esc(l.town)||''} · ${ago(l.created_at)}</div></div>
+      <button class="close" id="closeBtn" aria-label="Close">×</button>
+    </div>
+    <div class="sheet-actions">
+      <a class="brass" href="${telHref(l.phone)}">Call</a>
+      <a href="${smsHref(l.phone)}">Text</a>
+      ${l.email?`<a href="mailto:${esc(l.email)}">Email</a>`:''}
+    </div>
+    ${l.details?`<div class="detail-block">${esc(l.details)}</div>`:''}
+    <div class="fieldrow">
+      <div class="f"><label>Status</label>
+        <select id="fStatus">${STATUS_OPTS.map(s=>`<option value="${s}" ${l.status===s?'selected':''}>${STATUS_LABEL[s]}</option>`).join("")}</select></div>
+      <div class="f"><label>Est. value</label>
+        <input id="fValue" inputmode="numeric" value="${l.value!=null?money(l.value):''}" placeholder="$"></div>
+    </div>
+    <div class="f" style="margin-bottom:16px"><label>Notes</label>
+      <textarea id="fNotes" placeholder="Add a note…">${esc(l.notes)||''}</textarea></div>
+    <div class="f" style="margin-bottom:16px"><label>Phone</label>
+      <input value="${esc(l.phone)||''}" readonly></div>
+    <button class="save" id="saveBtn">Save</button>`;
+  $("#scrim").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("#closeBtn").onclick = closeSheet;
+  $("#saveBtn").onclick = ()=>saveLead(id);
+}
+function closeSheet(){ $("#scrim").classList.remove("open"); document.body.style.overflow=""; }
+$("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") closeSheet(); });
+
+async function saveLead(id){
+  const payload = {
+    status: $("#fStatus").value,
+    value: $("#fValue").value.replace(/[^\d.]/g,""),
+    notes: $("#fNotes").value,
+  };
+  if(state.demo){ closeSheet(); toast("Demo mode — connect your server to save"); return; }
+  try{
+    await api("/api/leads/"+id, {method:"POST", body:JSON.stringify(payload)});
+    closeSheet(); toast("Saved"); load();
+  }catch(e){ toast("Save failed"); }
+}
+
+// ---- chips / search / refresh ----
+function buildChips(){
+  $("#chips").innerHTML = FILTERS.map(f=>
+    `<button class="chip ${f.hot?'replied':''}" data-k="${f.k}" aria-pressed="${state.filter===f.k}">${f.label}</button>`).join("");
+  $("#chips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    state.filter=c.dataset.k; buildChips(); load();
+  });
+}
+let searchT;
+$("#search").addEventListener("input",e=>{
+  clearTimeout(searchT); state.q=e.target.value.trim();
+  searchT=setTimeout(load,250);
+});
+$("#refreshBtn").onclick=()=>{ const t=$("#refreshTxt"); t.textContent="…"; load().finally(()=>setTimeout(()=>t.textContent="Refresh",400)); };
+
+// ---- login ----
+function showLogin(){ $("#login").classList.add("open"); }
+$("#tokenBtn").onclick=()=>{
+  const v=$("#tokenInput").value.trim(); if(!v) return;
+  state.token=v; try{ sessionStorage.setItem("dashToken",v); }catch(e){}
+  $("#login").classList.remove("open"); load();
+};
+$("#tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#tokenBtn").click(); });
+
+// ---- boot + auto-refresh ----
+buildChips();
+load();
+setInterval(()=>{ if(!$("#scrim").classList.contains("open")) load(); }, 45000);
+</script>
+</body>
+</html>
