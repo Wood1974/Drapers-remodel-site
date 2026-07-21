@@ -1,0 +1,42 @@
+# Save this file at: .github/workflows/rankings-agent.yml
+name: Rankings Agent
+
+on:
+  schedule:
+    # Mondays 14:00 UTC = 8:00 AM Mountain (summer) — runs before Monday's post
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google API client
+        run: pip install google-api-python-client google-auth
+
+      - name: Run rankings agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITES: ${{ secrets.GSC_SITES }}
+        run: python rankings_agent.py
+
+      - name: Commit report and topic updates
+        run: |
+          git config user.name "rankings-agent"
+          git config user.email "actions@github.com"
+          git add reports/ content/topics.json
+          git diff --cached --quiet || git commit -m "Weekly rankings report [skip ci]"
+          git push
